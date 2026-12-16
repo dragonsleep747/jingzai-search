@@ -6,12 +6,23 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
+try:
+    from qt_frontend.search_experience import rank_groups
+    _QT_EXPERIENCE = True
+except ImportError as exc:  # PySide6 缺失时整模块跳过，而不是让整套件报错
+    rank_groups = None
+    _QT_EXPERIENCE = False
+    _QT_IMPORT_ERROR = exc
+
 import indexer
 import parsers
 import searcher
 from qt_frontend.backend import Store
 from qt_frontend import import_service as imports
-from qt_frontend.search_experience import rank_groups
+
+if not _QT_EXPERIENCE:
+    raise unittest.SkipTest(
+        'PySide6 未安装：Qt 体验测试跳过（pip install PySide6）: {}'.format(_QT_IMPORT_ERROR))
 
 
 class TestNativeImport(unittest.TestCase):

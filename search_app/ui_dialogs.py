@@ -231,13 +231,13 @@ class DialogsMixin:
         fuzzy = any((m.get('score', 1.0) < 1.0 for m in cl['lines']))
         mark = '≈ ' if fuzzy else ''
         if first_cross and first.get('cross_next'):
-            row_label = f'L{first['line_no']}-{first['cross_next']}'
+            row_label = 'L{}-{}'.format(first['line_no'], first['cross_next'])
             tail = '   〔跨行命中〕'
         elif cl['line_end'] > cl['line_start']:
-            row_label = f'L{cl['line_start']}-{cl['line_end']}'
-            tail = f'   〔{len(cl['lines'])} 行相邻命中〕'
+            row_label = 'L{}-{}'.format(cl['line_start'], cl['line_end'])
+            tail = '   〔{} 行相邻命中〕'.format(len(cl['lines']))
         else:
-            row_label = f'L{cl['line_start']}'
+            row_label = 'L{}'.format(cl['line_start'])
             tail = ''
         pg = self._page_label(first['line_text'], first['line_no'], g['name'])
         if pg:
@@ -310,7 +310,7 @@ class DialogsMixin:
             first_snip = ''
             if visible_clusters:
                 first_snip = self._snippet(visible_clusters[0]['lines'][0]['line_text'], kw, width=60) or ''
-            plan.append(dict(g=g, disp_name='▎ ' + g['name'] + _status_suffix, tags=tuple(tags), hits_lbl=f'{g['hits']} 条', first_snip=first_snip, visible=visible_clusters, kw=kw))
+            plan.append(dict(g=g, disp_name='▎ ' + g['name'] + _status_suffix, tags=tuple(tags), hits_lbl='{} 条'.format(g['hits']), first_snip=first_snip, visible=visible_clusters, kw=kw))
         state = {'shown': 0}
         if len(plan) > 8:
             self._populate_batch(plan, state, gen, 0, fk)
@@ -653,7 +653,7 @@ class DialogsMixin:
         self.syn_var.set(bool(t.get('syn', False)))
         self._last_searched = None
         self.do_search()
-        self.status.configure(text=f'已应用模板「{t.get('name', '')}」')
+        self.status.configure(text='已应用模板「{}」'.format(t.get('name', '')))
 
     def _expand_more(self, item):
         """点击「…还有 N 处命中」：就地展开被折叠的片段，不重搜"""
@@ -816,7 +816,7 @@ class DialogsMixin:
             return
         it = self._chart_items[i]
         tag = f'{self.IC_WARN}废止 ' if it['dead'] else ''
-        self.status.configure(text=f'{tag}{it['name']} · {it['hits']} 条命中 · 点击查看')
+        self.status.configure(text='{}{} · {} 条命中 · 点击查看'.format(tag, it['name'], it['hits']))
 
     def _enter_reading(self, path):
         """内部阅读：隐藏左列（搜索+章节），整窗阅读该文件"""
@@ -1067,7 +1067,7 @@ class DialogsMixin:
             return
         it = self._chart_items[i]
         self._show_preview(it['path'], it['line'])
-        self.status.configure(text=f'已跳到: {it['name']} 首条命中')
+        self.status.configure(text='已跳到: {} 首条命中'.format(it['name']))
 
     def _choose_download_watch_dir(self):
         """选择下载监控文件夹（默认系统下载目录）"""
@@ -1401,11 +1401,11 @@ class DialogsMixin:
             messagebox.showerror('OCR 状态', f'OCR 组件检测失败：{err}')
             return
         if st['rapid']:
-            lines = ['主引擎：RapidOCR（内置中文模型，无需额外软件）', f'版本：rapidocr_onnxruntime {st['rapid_ver']}', f'模型：{len(st['models'])} 个（{', '.join(st['models'])}）', f'运行时：onnxruntime {st['onnxruntime']}（{'/'.join(st['providers'])}）']
+            lines = ['主引擎：RapidOCR（内置中文模型，无需额外软件）', '版本：rapidocr_onnxruntime {}'.format(st['rapid_ver']), '模型：{} 个（{}）'.format(len(st['models']), '、'.join(st['models'])), '运行时：onnxruntime {}（{}）'.format(st['onnxruntime'], '/'.join(st['providers']))]
         else:
             lines = ['主引擎：RapidOCR 不可用（打包缺少 rapidocr_onnxruntime 或 onnxruntime 组件）']
         if st['tesseract']:
-            lines.append(f'回退引擎：Tesseract 已安装（{st['tesseract']}）')
+            lines.append('回退引擎：Tesseract 已安装（{}）'.format(st['tesseract']))
         else:
             lines.append('回退引擎：Tesseract 未安装（扫描件将仅能使用 RapidOCR；如需双保险可自行安装 Tesseract-OCR）')
         messagebox.showinfo('OCR 状态', '\n'.join(lines))
@@ -1417,7 +1417,7 @@ class DialogsMixin:
         if stats['edges'] == 0:
             messagebox.showinfo('关系图谱已生成', f'已保存：{path}\n\n库内文件之间暂无《》引用关系；红描边节点列出了指向库外/未入库制度的引用。')
         else:
-            self._toast(f'图谱已生成并打开：{stats['nodes']} 个节点、{stats['edges']} 条引用边')
+            self._toast('图谱已生成并打开：{} 个节点、{} 条引用边'.format(stats['nodes'], stats['edges']))
     def _toggle_qa_auto(self):
         """⚙ 菜单：开关启动时自动更新语义索引。
             勾上后立即触发一次增量更新；取消则仅记住配置。"""
@@ -2006,7 +2006,7 @@ class DialogsMixin:
                     if lv in last:
                         parent = last[lv]
                         break
-                _lvl_tag = f'lv{min(ch['level'], 3)}'
+                _lvl_tag = 'lv{}'.format(min(ch['level'], 3))
                 item = self.chap_tree.insert(parent, 'end', text=ch['title'], values=(ch['start_line'], ch['end_line']), tags=(_lvl_tag,))
                 last = {lv: v for lv, v in last.items() if lv < ch['level']}
                 last[ch['level']] = item
@@ -2365,7 +2365,7 @@ class DialogsMixin:
                     self.preview.insert('end', '\t', tag_tuple)
                 self._insert_with_refs(_PAGE_RE.sub('', cell or '', count=1), extra_tags=row_tag)
             self.preview.insert('end', '\n')
-            row_end = f'{r0.split('.')[0]}.end'
+            row_end = r0.split('.')[0] + '.end'
             self.preview.tag_add(f'ln{ln}', r0, row_end)
     def _refresh_preview(self):
         """根据 preview_mode 渲染预览区"""
@@ -2452,7 +2452,7 @@ class DialogsMixin:
                     r0 = self.preview.index('end-1c linestart')
                     self._insert_with_refs(_PAGE_RE.sub('', txt or '', count=1))
                     self.preview.insert('end', '\n')
-                    row_end = f'{r0.split('.')[0]}.end'
+                    row_end = r0.split('.')[0] + '.end'
                     self.preview.tag_add(f'ln{ln}', r0, row_end)
                     if self._ln_hit(ln, hit_set):
                         self._tag_hit_spans(ln, r0, row_end, hit_set)
@@ -2677,7 +2677,7 @@ class DialogsMixin:
         if not sections:
             messagebox.showinfo('提示', '当前结果没有可导出的条款')
             return
-        fn = filedialog.asksaveasfilename(initialdir=self._export_dir(), initialfile=f'制度重点汇编_{time.strftime('%Y%m%d_%H%M')}.docx', defaultextension='.docx', filetypes=[('Word 文档', '*.docx')])
+        fn = filedialog.asksaveasfilename(initialdir=self._export_dir(), initialfile='制度重点汇编_{}.docx'.format(time.strftime('%Y%m%d_%H%M')), defaultextension='.docx', filetypes=[('Word 文档', '*.docx')])
         if not fn:
             return
         terms = [t for t in kw_terms(self.keyword.get()) if t not in ('OR',)]

@@ -5,11 +5,19 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- **Python 3.10 / 3.11 无法运行源码**：`discovery/usn.py` 与 `ui_dialogs.py` 中共 13 处使用了 Python 3.12 才放宽的 f-string 语法（表达式内嵌套同引号 / 反斜杠），在 README 声明支持的 3.10 / 3.11 上直接 `SyntaxError`。已全部改为等价的 `.format()` / 字符串拼接，输出内容不变。
+- **未装可选依赖时主程序无法启动**：`thirdparty.py` 在 `tkinterdnd2` / `sv_ttk` 导入失败时只设置降级标志、却没有定义 `TkinterDnD` / `DND_FILES` / `sv_ttk` 变量，而 `main.py` 与 `ui_dialogs.py` 无条件 `from thirdparty import ...`，导致全新安装的环境 `import main` 直接 `ImportError`。已补齐降级变量，「优雅降级」现在名副其实。
+- **`pip install -r requirements.txt` 在中文 Windows 上失败**：pip 按系统区域设置（GBK）解码含中文注释的 UTF-8 文件，报 `UnicodeDecodeError`。已为 `requirements.txt` 添加 UTF-8 BOM。
+- 缺少 `PySide6` 时，Qt 相关测试改为 `SkipTest` 跳过，不再让整套件报错。
+
 ### Added
 
 - `MAINTAINERS.md`、`ROADMAP.md`、`CHANGELOG.md`、`docs/MAINTENANCE_LOG.md`：明确维护者、计划与真实维护留痕
 - GitHub Issue / PR 模板，把索引失败、编码问题、命中位置错误、UI 缺陷变成结构化报告
 - `tools/check_public_repo.py` 与本地维护检查：`python -m compileall -q search_app tools`、`python tools/check_public_repo.py`
+- `requirements.txt` 补充 `tkinterdnd2` 与 `sv-ttk`（可选界面增强，缺失时自动降级）
 
 ## [2026-11-21] — 源码公开
 

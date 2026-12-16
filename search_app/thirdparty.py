@@ -53,10 +53,13 @@ try:
     from tkinterdnd2 import TkinterDnD, DND_FILES
     _DND_AVAILABLE = True
 except ImportError:
+    TkinterDnD = None
+    DND_FILES = None
     _DND_AVAILABLE = False
 # sv-ttk：Windows 11 Fluent 风格主题；不可用时保持默认主题
 try:
     import sv_ttk
     _SVTTK = True
 except ImportError:
+    sv_ttk = None
     _SVTTK = False

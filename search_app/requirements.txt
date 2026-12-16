@@ -1,4 +1,4 @@
-# 镜仔搜索 · 文件内容检索 依赖清单
+﻿# 镜仔搜索 · 文件内容检索 依赖清单
 # 安装: pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
 
 # === 文档解析 ===
@@ -21,6 +21,10 @@ watchdog             # 文件变更实时增量索引
 
 # === 手机扫码配对 ===
 qrcode               # 生成配对二维码（依赖 pillow，已在上方）
+
+# === 桌面界面增强（可选；缺失时自动降级，不影响启动） ===
+tkinterdnd2          # 拖拽文件入库；缺失时回退为 tk.Tk，无拖拽
+sv-ttk               # Windows 11 Fluent 主题；缺失时使用默认 ttk 主题
 
 # === 联网检索 ===
 requests             # HTTP 请求（制度/法规/标准搜索与下载）

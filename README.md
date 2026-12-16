@@ -34,7 +34,7 @@ Windows 本地文件内容全文检索引擎：把散落在硬盘里的 Office /
 | 源码 | 本仓库，自 2026-11 起公开，MIT |
 | Windows 体验版 | [Release `windows-2026-11-03`](../../releases/tag/windows-2026-11-03)，`JingzaiSearch-Windows-2026-11-03.zip`（202,110,839 字节） |
 | SHA-256 | `8c407340979052123f66b4fc9e0ae595c207adca4670fc319af2157f4569855d` |
-| 平台 | Windows 10/11 x64；Python 3.10+（开发环境 3.12） |
+| 平台 | Windows 10/11 x64；Python 3.10+（开发环境 3.12；已在 3.10 上验证全部 139 个源文件可解析并跑通测试套件） |
 | 维护者 | SleepDragon（GitHub [`dragonsleep747`](https://github.com/dragonsleep747)），独立维护者 |
 
 Release 页面及其资产、标签均未因本次源码公开而改变。体验版以空资料库启动，
@@ -60,8 +60,12 @@ Inno Setup 6（生成安装包）。`search_app/requirements.txt` 列出全部 p
 
 ## 测试与打包
 
+测试套件依赖 `search_app/requirements.txt` 里的第三方库，请先安装依赖再运行（缺 `PySide6` 时 Qt 相关测试会自动跳过）：
+
 ```powershell
-python search_app\tests\run_tests.py                 # stdlib unittest 套件
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r search_app\requirements.txt
+.\.venv\Scripts\python.exe search_app\tests\run_tests.py     # 376 个用例，stdlib unittest
 python -m compileall -q search_app tools           # 语法检查
 python tools\check_public_repo.py                   # 公开仓库卫生检查
 python tools\exception_audit.py --out tools\audit.txt

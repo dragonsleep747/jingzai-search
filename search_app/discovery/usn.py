@@ -109,8 +109,9 @@ def open_volume_handle(volume: str):
         wintypes.LPCWSTR, wintypes.DWORD, wintypes.DWORD,
         wintypes.LPVOID, wintypes.DWORD, wintypes.DWORD, wintypes.HANDLE,
     ]
+    root = volume.rstrip('\\/')
     handle = kernel32.CreateFileW(
-        f'\\\\.\\{volume.rstrip("\\/")}', GENERIC_READ,
+        '\\\\.\\' + root, GENERIC_READ,
         FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
         None, OPEN_EXISTING, 0, None)
     if handle == INVALID_HANDLE_VALUE or handle == 0:

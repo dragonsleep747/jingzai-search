@@ -30,8 +30,11 @@ class TestDisplaySettings(unittest.TestCase):
 class TestNativeDialogDisplay(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        try:
+            from PySide6.QtWidgets import QApplication
+        except ImportError:
+            raise unittest.SkipTest('PySide6 未安装：Qt 界面测试跳过（pip install PySide6）')
         os.environ.setdefault('QT_QPA_PLATFORM', 'offscreen')
-        from PySide6.QtWidgets import QApplication
         cls.app = QApplication.instance() or QApplication([])
 
     def setUp(self):

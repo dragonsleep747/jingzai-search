@@ -5,7 +5,7 @@
 ```powershell
 python -m compileall -q search_app tools
 python tools\check_public_repo.py
-python search_app\tests\run_tests.py
+python search_app\tests\run_tests.py     # 需先安装 search_app\requirements.txt
 python tools\exception_audit.py --out tools\audit.txt
 ```
 

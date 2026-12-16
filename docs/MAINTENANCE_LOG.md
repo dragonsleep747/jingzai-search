@@ -3,6 +3,16 @@
 本文件只记录**已经发生、可验证**的维护动作，作为项目活跃维护的公开留痕。
 不记录会变化的指标（star、下载量），也不记录任何用户数据。
 
+## 2026-12-17 (UTC+8)
+
+修复源码公开后首次在干净环境验证时发现的 4 类真实缺陷（此前只跑过语法编译，未跑过测试套件）：
+
+- **Python 3.10 / 3.11 无法解析源码**：用 `ast.parse` 逐文件扫描全部 139 个 `.py`（忽略 pyc 缓存），定位并修复 `discovery/usn.py` 1 处、`ui_dialogs.py` 12 处 Python 3.12 专属 f-string 语法。修复后 3.10 下 139 个文件全部解析通过。
+- **缺可选依赖即崩溃**：`thirdparty.py` 补齐 `TkinterDnD` / `DND_FILES` / `sv_ttk` 的降级变量；现在未装 `tkinterdnd2` / `sv-ttk` 时 `import main` 成功并按设计降级。
+- **中文 Windows 无法安装依赖**：`requirements.txt` 加 UTF-8 BOM，修复 GBK 解码导致的 `UnicodeDecodeError`。
+- **测试套件**：缺 `PySide6` 时相关模块改为跳过。修复前 `run_tests.py` 为 `FAILED (failures=1, errors=13)` 且只能收集到 119 个测试；修复后 `Ran 376 tests ... OK (skipped=109)`，退出码 0。
+- 新增回归证据：`.venv` 隔离环境下按 README 流程安装并运行全部测试。
+
 ## 2026-11-22 (UTC+8)
 
 - 将本次两条自建提交的作者 / 提交者身份统一为仓库所有者 `dragonsleep747 <dragonsleep747@gmail.com>`，避免本机别名邮箱在 GitHub 上显示为另一个账号；仅重写这两条提交，初始提交与 Windows 体验版 Release 不变。
