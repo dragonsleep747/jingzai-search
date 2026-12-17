@@ -13,6 +13,13 @@
 - **测试套件**：缺 `PySide6` 时相关模块改为跳过。修复前 `run_tests.py` 为 `FAILED (failures=1, errors=13)` 且只能收集到 119 个测试；修复后 `Ran 376 tests ... OK (skipped=109)`，退出码 0。
 - 新增回归证据：`.venv` 隔离环境下按 README 流程安装并运行全部测试。
 
+### 回归测试（同一提交内追加）
+
+- 新增 `search_app/tests/test_source_compat.py`（8 个用例，仅用标准库）：tokenize 静态扫描 PEP 701 专属 f-string（表达式内反斜杠 / 复用外层引号）、`ast.parse` 全量解析、核对各模块 `from thirdparty import` 的每个名字都真实存在、`requirements.txt` 的 UTF-8 BOM 与可选依赖条目。
+- 检测器自带自检：必须能识别 PEP 701 写法，且不得误报合法 f-string。
+- **变异测试**验证其真实有效：还原 1 处 PEP 701 f-string → `FAILED (failures=2)`；删掉 `sv_ttk` 降级变量 → `FAILED (failures=2)`；去掉 BOM → `FAILED (failures=1)`；全部还原后 `OK`。
+- 全量套件：`Ran 400 tests ... OK`（392 + 新增 8）。
+
 ## 2026-11-22 (UTC+8)
 
 - 将本次两条自建提交的作者 / 提交者身份统一为仓库所有者 `dragonsleep747 <dragonsleep747@gmail.com>`，避免本机别名邮箱在 GitHub 上显示为另一个账号；仅重写这两条提交，初始提交与 Windows 体验版 Release 不变。

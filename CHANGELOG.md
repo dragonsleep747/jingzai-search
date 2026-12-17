@@ -18,6 +18,9 @@
 - GitHub Issue / PR 模板，把索引失败、编码问题、命中位置错误、UI 缺陷变成结构化报告
 - `tools/check_public_repo.py` 与本地维护检查：`python -m compileall -q search_app tools`、`python tools/check_public_repo.py`
 - `requirements.txt` 补充 `tkinterdnd2` 与 `sv-ttk`（可选界面增强，缺失时自动降级）
+- `search_app/tests/test_source_compat.py`：源码兼容性回归测试（8 个用例，纯标准库），
+  防止上述 4 类修复回退。含检测器自检（必须能识别 PEP 701 写法、且不得误报合法 f-string），
+  并已通过变异测试验证——把 bug 逐个塞回时测试确实会失败。
 
 ## [2026-11-21] — 源码公开
 
